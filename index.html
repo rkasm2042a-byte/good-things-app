@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>思考整理アプリ</title>
+</head>
+<body>
+
+ <h2>⭐️昨日よかったこと⭐️</h2>
+
+<p>1. <input id="good6" type="text" size="50"></p>
+<p>2. <input id="good7" type="text" size="50"></p>
+<p>3. <input id="good8" type="text" size="50"></p>
+<p>4. <input id="good9" type="text" size="50"></p>
+<p>5. <input id="good10" type="text" size="50"></p>
+<p>点数 <input id="point2" type="text" size="3"></p>
+
+<h2>⭐️今日よかったこと⭐️</h2>
+
+<p>1. <input id="good1" type="text" size="50"></p>
+<p>2. <input id="good2" type="text" size="50"></p>
+<p>3. <input id="good3" type="text" size="50"></p>
+<p>4. <input id="good4" type="text" size="50"></p>
+<p>5. <input id="good5" type="text" size="50"></p>
+<p>点数 <input id="point1" type="text" size="3"></p>
+
+<br>
+
+<button onclick="saveGoodThings()">保存する</button>
+
+<script> 
+
+function saveGoodThings() {　//ブラウザのローカルに保存
+ localStorage.setItem("good1", document.getElementById("good1").value);
+ localStorage.setItem("good2", document.getElementById("good2").value);
+ localStorage.setItem("good3", document.getElementById("good3").value);
+ localStorage.setItem("good4", document.getElementById("good4").value);
+ localStorage.setItem("good5", document.getElementById("good5").value);
+ localStorage.setItem("point1", document.getElementById("point1").value);
+ alert("保存しました");
+ }
+
+  function loadGoodThings() {
+  document.getElementById("good6").value = localStorage.getItem("good1") || "";
+  document.getElementById("good7").value = localStorage.getItem("good2") || "";
+  document.getElementById("good8").value = localStorage.getItem("good3") || "";
+  document.getElementById("good9").value = localStorage.getItem("good4") || "";
+  document.getElementById("good10").value = localStorage.getItem("good5") || "";
+  document.getElementById("point2").value = localStorage.getItem("point1") || "";
+}
+//ページ読み込み時に自動で実行
+window.onload = function() {
+   loadGoodThings();
+}
+
+</script>
+
+ </body>
+</html>
